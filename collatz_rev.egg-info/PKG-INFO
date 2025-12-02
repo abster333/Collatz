@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: collatz_rev
+Version: 0.1.0
+Summary: Reverse Collatz tree builder, exporter to Graphviz SVG and D3 JSON
+Author: Your Name
+Requires-Python: >=3.10
+Requires-Dist: networkx>=2.6

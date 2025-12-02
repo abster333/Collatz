@@ -1,0 +1,123 @@
+value,depth,branch_len,mod6,type,has_odd_parent,is_multiple_of_3
+7,0,0,1,Type I,False,False
+14,1,1,2,Other,False,False
+28,2,2,4,Other,True,False
+56,3,3,2,Other,False,False
+9,3,3,3,Type II,False,True
+112,4,4,4,Other,True,False
+224,5,5,2,Other,False,False
+37,5,5,1,Type I,False,False
+448,6,6,4,Other,True,False
+74,6,6,2,Other,False,False
+896,7,7,2,Other,False,False
+149,7,7,5,Type III,False,False
+148,7,7,4,Other,True,False
+1792,8,8,4,Other,True,False
+298,8,8,4,Other,True,False
+296,8,8,2,Other,False,False
+49,8,8,1,Type I,False,False
+3584,9,9,2,Other,False,False
+597,9,9,3,Type II,False,True
+596,9,9,2,Other,False,False
+99,9,9,3,Type II,False,True
+592,9,9,4,Other,True,False
+98,9,9,2,Other,False,False
+7168,10,10,4,Other,True,False
+1192,10,10,4,Other,True,False
+1184,10,10,2,Other,False,False
+197,10,10,5,Type III,False,False
+196,10,10,4,Other,True,False
+14336,11,11,2,Other,False,False
+2389,11,11,1,Type I,False,False
+2384,11,11,2,Other,False,False
+397,11,11,1,Type I,False,False
+2368,11,11,4,Other,True,False
+394,11,11,4,Other,True,False
+392,11,11,2,Other,False,False
+65,11,11,5,Type III,False,False
+28672,12,12,4,Other,True,False
+4778,12,12,2,Other,False,False
+4768,12,12,4,Other,True,False
+794,12,12,2,Other,False,False
+4736,12,12,2,Other,False,False
+789,12,12,3,Type II,False,True
+788,12,12,2,Other,False,False
+131,12,12,5,Type III,False,False
+784,12,12,4,Other,True,False
+130,12,12,4,Other,True,False
+57344,13,13,2,Other,False,False
+9557,13,13,5,Type III,False,False
+9556,13,13,4,Other,True,False
+9536,13,13,2,Other,False,False
+1589,13,13,5,Type III,False,False
+1588,13,13,4,Other,True,False
+9472,13,13,4,Other,True,False
+1576,13,13,4,Other,True,False
+262,13,13,4,Other,True,False
+1568,13,13,2,Other,False,False
+261,13,13,3,Type II,False,True
+260,13,13,2,Other,False,False
+43,13,13,1,Type I,False,False
+114688,14,14,4,Other,True,False
+19114,14,14,4,Other,True,False
+19112,14,14,2,Other,False,False
+3185,14,14,5,Type III,False,False
+19072,14,14,4,Other,True,False
+3178,14,14,4,Other,True,False
+3176,14,14,2,Other,False,False
+529,14,14,1,Type I,False,False
+18944,14,14,2,Other,False,False
+3157,14,14,1,Type I,False,False
+3152,14,14,2,Other,False,False
+525,14,14,3,Type II,False,True
+524,14,14,2,Other,False,False
+87,14,14,3,Type II,False,True
+3136,14,14,4,Other,True,False
+520,14,14,4,Other,True,False
+86,14,14,2,Other,False,False
+229376,15,15,2,Other,False,False
+38229,15,15,3,Type II,False,True
+38228,15,15,2,Other,False,False
+6371,15,15,5,Type III,False,False
+38224,15,15,4,Other,True,False
+6370,15,15,4,Other,True,False
+38144,15,15,2,Other,False,False
+6357,15,15,3,Type II,False,True
+6356,15,15,2,Other,False,False
+1059,15,15,3,Type II,False,True
+6352,15,15,4,Other,True,False
+1058,15,15,2,Other,False,False
+37888,15,15,4,Other,True,False
+6314,15,15,2,Other,False,False
+6304,15,15,4,Other,True,False
+1048,15,15,4,Other,True,False
+6272,15,15,2,Other,False,False
+1045,15,15,1,Type I,False,False
+1040,15,15,2,Other,False,False
+173,15,15,5,Type III,False,False
+172,15,15,4,Other,True,False
+458752,16,16,4,Other,False,False
+76456,16,16,4,Other,False,False
+12742,16,16,4,Other,False,False
+76448,16,16,2,Other,False,False
+12741,16,16,3,Type II,False,True
+12740,16,16,2,Other,False,False
+2123,16,16,5,Type III,False,False
+76288,16,16,4,Other,False,False
+12712,16,16,4,Other,False,False
+12704,16,16,2,Other,False,False
+2117,16,16,5,Type III,False,False
+2116,16,16,4,Other,False,False
+75776,16,16,2,Other,False,False
+12629,16,16,5,Type III,False,False
+12628,16,16,4,Other,False,False
+12608,16,16,2,Other,False,False
+2101,16,16,1,Type I,False,False
+2096,16,16,2,Other,False,False
+349,16,16,1,Type I,False,False
+12544,16,16,4,Other,False,False
+2090,16,16,2,Other,False,False
+2080,16,16,4,Other,False,False
+346,16,16,4,Other,False,False
+344,16,16,2,Other,False,False
+57,16,16,3,Type II,False,True

@@ -1,0 +1,47 @@
+value,depth,branch_len,mod6,type,has_odd_parent,is_multiple_of_3
+7,0,0,1,Type I,False,False
+14,1,1,2,Other,False,False
+28,2,2,4,Other,True,False
+56,3,3,2,Other,False,False
+9,3,3,3,Type II,False,True
+112,4,4,4,Other,True,False
+224,5,5,2,Other,False,False
+37,5,5,1,Type I,False,False
+448,6,6,4,Other,True,False
+74,6,6,2,Other,False,False
+896,7,7,2,Other,False,False
+149,7,7,5,Type III,False,False
+148,7,7,4,Other,True,False
+1792,8,8,4,Other,True,False
+298,8,8,4,Other,True,False
+296,8,8,2,Other,False,False
+49,8,8,1,Type I,False,False
+3584,9,9,2,Other,False,False
+597,9,9,3,Type II,False,True
+596,9,9,2,Other,False,False
+99,9,9,3,Type II,False,True
+592,9,9,4,Other,True,False
+98,9,9,2,Other,False,False
+7168,10,10,4,Other,True,False
+1192,10,10,4,Other,True,False
+1184,10,10,2,Other,False,False
+197,10,10,5,Type III,False,False
+196,10,10,4,Other,True,False
+14336,11,11,2,Other,False,False
+2389,11,11,1,Type I,False,False
+2384,11,11,2,Other,False,False
+397,11,11,1,Type I,False,False
+2368,11,11,4,Other,True,False
+394,11,11,4,Other,True,False
+392,11,11,2,Other,False,False
+65,11,11,5,Type III,False,False
+28672,12,12,4,Other,False,False
+4778,12,12,2,Other,False,False
+4768,12,12,4,Other,False,False
+794,12,12,2,Other,False,False
+4736,12,12,2,Other,False,False
+789,12,12,3,Type II,False,True
+788,12,12,2,Other,False,False
+131,12,12,5,Type III,False,False
+784,12,12,4,Other,False,False
+130,12,12,4,Other,False,False

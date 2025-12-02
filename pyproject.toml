@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "collatz_rev"
+version = "0.1.0"
+description = "Reverse Collatz tree builder, exporter to Graphviz SVG and D3 JSON"
+authors = [ { name = "Your Name" } ]
+requires-python = ">=3.10"
+dependencies = [
+    "networkx>=2.6",
+]
+
+[project.scripts]
+collatz_rev = "collatz_rev.cli:main"

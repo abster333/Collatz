@@ -1,0 +1,124 @@
+
+<!doctype html>
+<meta charset="utf-8">
+<title>Reverse Collatz Tree Demo</title>
+<style>
+    body { font-family: Helvetica, Arial, sans-serif; }
+    .node rect { stroke: #999; fill: #fff; }
+    .node.multiples3 rect { fill: lightcoral; stroke: firebrick; }
+    .link { fill: none; stroke: #555; stroke-width: 1.5px; }
+</style>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<body>
+<h3>Reverse Collatz Tree (root: 7)</h3>
+<div id="chart"></div>
+<script>
+fetch('tree.json').then(r=>r.json()).then(data=>{
+    const width = 1200, height = 800;
+    const root = d3.hierarchy(data);
+    const tree = d3.tree().nodeSize([20, 120]);
+    tree(root);
+    const svg = d3.select('#chart').append('svg')
+        .attr('width', width).attr('height', height)
+        .append('g').attr('transform','translate(40,40)');
+
+    // links
+    svg.selectAll('.link')
+        .data(root.links())
+        .enter().append('path')
+            .attr('class','link')
+            .attr('d', d3.linkHorizontal().x(d=>d.y).y(d=>d.x));
+
+    // nodes
+    const node = svg.selectAll('.node')
+        .data(root.descendants())
+        .enter().append('g')
+            .attr('class', d=> 'node' + (d.data.has_odd_parent ? '' : '') + (d.data.mod6===3 && (d.data.name%2===1) ? ' multiples3' : ''))
+            .attr('transform', d=>`translate(${d.x},${d.y})`);
+
+    node.append('rect')
+        .attr('x', -30).attr('y', -10).attr('width', 60).attr('height', 20)
+        .attr('rx',4).attr('ry',4).style('fill', d=> (d.data.mod6===3 && (d.data.name%2===1)) ? 'lightcoral' : '#fff')
+        .style('stroke', d=> (d.data.mod6===3 && (d.data.name%2===1)) ? 'firebrick' : '#999');
+
+    node.append('text')
+        .attr('dy', 4)
+        .attr('text-anchor','middle')
+        .text(d => `${d.data.name} b=${d.data.branch_len}`)
+        .style('font-size','10px');
+}).catch(e=>{document.getElementById('chart').innerText='Failed to load JSON: '+e});
+
+<script>
+fetch('__JSONFILE__').then(r=>r.json()).then(data=>{
+    const width = 1200, height = 900;
+    // compute subtree sizes
+    function size(node){
+        if(!node.children || node.children.length===0) return 1;
+        let s = 0; for(const c of node.children) s += size(c); node._subtree = s; return s;
+    }
+    size(data);
+
+    const root = d3.hierarchy(data, d=>d.children);
+    // layout with node separation proportional to subtree size
+    const tree = d3.tree().nodeSize([20, 1]);
+    // apply a custom separation when computing positions
+    tree.separation((a,b)=> (a.parent==b.parent?1:(a._subtree> b._subtree?1.5:1)) );
+    tree(root);
+
+    // scale x positions by subtree cumulative width
+    let maxY = 0; root.each(n=> maxY = Math.max(maxY, n.y));
+    const svg = d3.select('#chart').append('svg')
+        .attr('width', width).attr('height', height)
+        .call(d3.zoom().on('zoom', (e)=>{g.attr('transform', e.transform);}));
+    const g = svg.append('g').attr('transform','translate(40,40)');
+
+    // links
+    const link = g.selectAll('.link')
+        .data(root.links()).enter().append('path')
+            .attr('class','link')
+            .attr('d', d3.linkHorizontal().x(d=>d.y*6).y(d=>d.x));
+
+    // nodes
+    const node = g.selectAll('.node')
+        .data(root.descendants()).enter().append('g')
+            .attr('class', d=> 'node ' + (d.data.mod6===3 && (d.data.name%2===1) ? 'multiples3' : '') )
+            .attr('transform', d=>`translate(${d.x},${d.y*6})`)
+            .on('click', (e,d)=>{
+                 if(d.children){ d._children = d.children; d.children = null; } else { d.children = d._children; d._children = null; }
+                 update();
+            });
+
+    node.append('rect')
+        .attr('x', -30).attr('y', -10).attr('width', 60).attr('height', 20).attr('rx',4).attr('ry',4)
+        .style('fill', d=> color_by_type(d.data.mod6))
+        .style('stroke', '#333');
+
+    node.append('text')
+        .attr('dy',4).attr('text-anchor','middle')
+        .text(d=> `${d.data.name} b=${d.data.branch_len}`)
+        .style('font-size','10px');
+
+    function color_by_type(mod6){
+        if(mod6===1) return '#c6e48b'; // Type I
+        if(mod6===3) return '#ffd59e'; // Type II
+        if(mod6===5) return '#9ec5ff'; // Type III
+        return '#fff';
+    }
+
+    function update(){
+        // recompute layout
+        tree(root);
+        g.selectAll('.node')
+            .data(root.descendants())
+            .transition().duration(300)
+            .attr('transform', d=>`translate(${d.x},${d.y*6})`);
+        g.selectAll('.link')
+            .data(root.links())
+            .transition().duration(300)
+            .attr('d', d3.linkHorizontal().x(d=>d.y*6).y(d=>d.x));
+    }
+
+}).catch(e=>{document.getElementById('chart').innerText='Failed to load JSON: '+e});
+</script>
+
+</body>

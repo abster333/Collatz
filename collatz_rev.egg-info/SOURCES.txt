@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+collatz_rev/__init__.py
+collatz_rev/cli.py
+collatz_rev/core.py
+collatz_rev/export.py
+collatz_rev.egg-info/PKG-INFO
+collatz_rev.egg-info/SOURCES.txt
+collatz_rev.egg-info/dependency_links.txt
+collatz_rev.egg-info/entry_points.txt
+collatz_rev.egg-info/requires.txt
+collatz_rev.egg-info/top_level.txt
+tests/test_core.py
